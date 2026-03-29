@@ -9,7 +9,7 @@ from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import ConfusionMatrixDisplay
 
-data = pd.read_csv(r'C:\Users\guptapackaging\Desktop\RAGINI_WORK\PROJECT\Instagram_Fake_Account_Detection\DATASET\train.csv')
+data = pd.read_csv(r'C:\Users\welcome\Desktop\Instagram_Fake_Account_Detection\DATASET\train.csv')
 
 data.columns = data.columns.str.strip().str.lower().str.replace(" ", "_").str.replace("#", "")
 
@@ -24,7 +24,7 @@ sns.countplot(x='fake', data=data)
 plt.title("Distribution of Fake vs Genuine Accounts")
 plt.xticks(ticks=[0, 1], labels=['Genuine', 'Fake'])
 plt.xlabel("Account Type")
-plt.savefig('C:\\Users\\guptapackaging\\Desktop\\RAGINI_WORK\\PROJECT\\Instagram_Fake_Account_Detection\\OUTPUTS\\countplot.PNG')
+plt.savefig('C:\\Users\\welcome\\Desktop\\Instagram_Fake_Account_Detection\\OUTPUTS\\countplot.PNG')
 plt.show()
 
 correlation = data.corr()
@@ -32,36 +32,35 @@ correlation = data.corr()
 plt.figure(figsize=(10, 8))
 sns.heatmap(correlation, annot=True, cmap='coolwarm')
 plt.title("Feature Correlation Matrix")
-plt.savefig('C:\\Users\\guptapackaging\\Desktop\\RAGINI_WORK\\PROJECT\\Instagram_Fake_Account_Detection\\OUTPUTS\\correlation_heatmap.PNG')
+plt.savefig('C:\\Users\\welcome\\Desktop\\Instagram_Fake_Account_Detection\\OUTPUTS\\correlation_heatmap.PNG')
 plt.show()
 
 sns.barplot(x='fake', y='profile_pic', data=data)
 plt.title("Profile Picture Presence in Fake vs Genuine Accounts")
 plt.xticks(ticks=[0, 1], labels=['Genuine', 'Fake'])
 plt.xlabel("Account Type")
-plt.savefig('C:\\Users\\guptapackaging\\Desktop\\RAGINI_WORK\\PROJECT\\Instagram_Fake_Account_Detection\\OUTPUTS\\profile_pic_barplot.PNG')
+plt.savefig('C:\\Users\\welcome\\Desktop\\Instagram_Fake_Account_Detection\\OUTPUTS\\profile_pic_barplot.PNG')
 plt.show()
 
 sns.boxplot(x='fake', y='followers', data=data)
 plt.title("Followers Count in Fake vs Genuine Accounts")
 plt.xticks(ticks=[0, 1], labels=['Genuine', 'Fake'])
 plt.xlabel("Account Type")
-plt.savefig('C:\\Users\\guptapackaging\\Desktop\\RAGINI_WORK\\PROJECT\\Instagram_Fake_Account_Detection\\OUTPUTS\\followers_boxplot.PNG')
+plt.savefig('C:\\Users\\welcome\\Desktop\\Instagram_Fake_Account_Detection\\OUTPUTS\\followers_boxplot.PNG')
 plt.show()
 
 sns.boxplot(x='fake', y='follows', data=data)
 plt.title("Following Count in Fake vs Genuine Accounts")
 plt.xticks(ticks=[0, 1], labels=['Genuine', 'Fake'])
 plt.xlabel("Account Type")
-plt.savefig('C:\\Users\\guptapackaging\\Desktop\\RAGINI_WORK\\PROJECT\\Instagram_Fake_Account_Detection\\OUTPUTS\\follows_boxplot.PNG')
-
+plt.savefig('C:\\Users\\welcome\\Desktop\\Instagram_Fake_Account_Detection\\OUTPUTS\\follows_boxplot.PNG')
 plt.show()
 
 sns.boxplot(x='fake', y='posts', data=data)
 plt.title("Posts Count in Fake vs Genuine Accounts")
 plt.xticks(ticks=[0, 1], labels=['Genuine', 'Fake'])
 plt.xlabel("Account Type")
-plt.savefig('C:\\Users\\guptapackaging\\Desktop\\RAGINI_WORK\\PROJECT\\Instagram_Fake_Account_Detection\\OUTPUTS\\posts_boxplot.PNG')
+plt.savefig('C:\\Users\\welcome\\Desktop\\Instagram_Fake_Account_Detection\\OUTPUTS\\posts_boxplot.PNG')
 plt.show()
 
 scaler = StandardScaler()
@@ -92,7 +91,7 @@ plt.title("Feature Importances")
 sns.barplot(y=X.columns[indices], x=importances[indices])
 plt.xlabel("Importance Score")
 plt.ylabel("Features")
-plt.savefig('C:\\Users\\guptapackaging\\Desktop\\RAGINI_WORK\\PROJECT\\Instagram_Fake_Account_Detection\\OUTPUTS\\feature_importance.PNG')
+plt.savefig('C:\\Users\\welcome\\Desktop\\Instagram_Fake_Account_Detection\\OUTPUTS\\feature_importance.PNG')
 plt.show()
 
 y_pred = model.predict(X_test)
@@ -107,7 +106,7 @@ ConfusionMatrixDisplay.from_predictions(
 )
 
 plt.title("Confusion Matrix")
-plt.savefig('C:\\Users\\guptapackaging\\Desktop\\RAGINI_WORK\\PROJECT\\Instagram_Fake_Account_Detection\\OUTPUTS\\matrix.PNG')
+plt.savefig('C:\\Users\\welcome\\Desktop\\Instagram_Fake_Account_Detection\\OUTPUTS\\matrix.PNG')
 plt.show()
 
 y_pred = model.predict(X_test)
